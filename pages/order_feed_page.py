@@ -1,9 +1,8 @@
-from selenium.webdriver.support.wait import WebDriverWait
-from pages.main_page import MainPage
+from pages.base_page import BasePage
 from locators.order_feed_page_locators import OrderFeedPageLocators
 import allure
 
-class OrderFeedPage(MainPage):
+class OrderFeedPage(BasePage):
 
     @allure.step('Получить список заказов')
     def get_order_list(self):
@@ -26,11 +25,11 @@ class OrderFeedPage(MainPage):
 
     @allure.step('Ждем увеличение счетчика')
     def wait_counter_increase(self, index, before):
-        WebDriverWait(self.driver, 15).until(
-            lambda d: int(d.find_elements(*OrderFeedPageLocators.counter)[index].text) > before
-        )
+        condition = lambda d: int(d.find_elements(*OrderFeedPageLocators.counter)[index].text) > before
+        self.wait_for(15,condition)
 
     @allure.step('Получить номера заказов "В работе"')
     def get_numbers_in_work(self):
         results = self.find_elements(OrderFeedPageLocators.list_in_work)
         return [int(i.text) for i in results]
+    

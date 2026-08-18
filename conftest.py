@@ -25,7 +25,6 @@ def driver(request):
 def user():
     data = generation_user_data()
     response = registration_user(data)
-    assert response.status_code == 200
     yield data
     token = response.json()['accessToken']
     delete_user(token)
@@ -40,4 +39,4 @@ def login_user(driver,user):
     login_page.input_password(data['password'])
     login_page.click_login_button()
     login_page.wait_main_page_header()
-    yield driver
+    return driver

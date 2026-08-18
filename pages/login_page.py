@@ -1,10 +1,10 @@
-from pages.main_page import MainPage
+from pages.base_page import BasePage
 from locators.login_page_locators import LoginPageLocators
 import allure
 
-class LoginPage(MainPage):
+class LoginPage(BasePage):
 
-    @allure.step('Ожидаение загрузки заголовка страницы')
+    @allure.step('Ожидание загрузки заголовка страницы')
     def wait_page_title(self):
         return self.wait_visible(LoginPageLocators.login_title)
 
